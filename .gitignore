@@ -1,0 +1,20 @@
+# Dados e Planilhas (Não devem ir para o GitHub)
+*.csv
+*.xlsx
+
+# Binários compilados do Go
+*.exe
+*.exe;
+*.dll
+*.so
+*.dylib
+main
+validador
+
+# Pastas de ambiente e IDES
+.vscode/
+.idea/
+.cache/
+
+# Módulos ou dependências locais caso existam
+vendor/
