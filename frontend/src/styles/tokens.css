@@ -1,0 +1,56 @@
+/* Paleta: carta de levantamento à noite. Azul-petróleo nas superfícies e o
+   amarelo de sinalização reservado para o que o usuário marca ou aciona. */
+:root {
+  --bg: #0f1f28;
+  --surface: #152a35;
+  --raised: #1d3643;
+  --hover: #234150;
+  --line: #2a4655;
+  --line-strong: #7b97a4;
+  --ink: #e9f0f2;
+  --muted: #a3b7c0;
+  --marker: #f2b544;
+  --marker-hover: #ffc65c;
+  --marker-soft: rgb(242 181 68 / 0.14);
+  --on-marker: #261a00;
+  --water: #6fc0db;
+  --water-soft: rgb(111 192 219 / 0.14);
+  --good: #6fcf97;
+  --bad: #ff9088;
+  --bad-solid: #c0443c;
+  --warn: #f2c56b;
+  --series-1: #3f9fc0;
+  --series-2: #cf7f1b;
+  --track: #22404e;
+  --shadow: 0 18px 50px rgb(3 10 14 / 0.55);
+  --radius: 8px;
+  --radius-s: 5px;
+  color-scheme: dark;
+  font-family: "Hanken Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:root[data-theme="claro"] {
+  --bg: #e9eff1;
+  --surface: #ffffff;
+  --raised: #f1f5f6;
+  --hover: #e3ebed;
+  --line: #cfdadf;
+  --line-strong: #6d8590;
+  --ink: #11252e;
+  --muted: #4d6470;
+  --marker: #f2b544;
+  --marker-hover: #e5a42c;
+  --marker-soft: rgb(242 181 68 / 0.24);
+  --water: #0b6485;
+  --water-soft: rgb(11 100 133 / 0.1);
+  --good: #17693f;
+  --bad: #a92f27;
+  --warn: #7a5200;
+  --series-1: #1f7fa3;
+  --series-2: #c96f0a;
+  --track: #dfe8eb;
+  --shadow: 0 18px 50px rgb(17 37 46 / 0.22);
+  color-scheme: light;
+}

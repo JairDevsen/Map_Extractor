@@ -1,0 +1,22 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Map Extractor",
+  "outputfilename": "map-extractor",
+  "frontend:install": "npm ci",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "JairDevsen"
+  },
+  "info": {
+    "productName": "Map Extractor",
+    "productVersion": "2.0.0",
+    "comments": "Prospecção de empresas por região"
+  },
+  "bindings": {
+    "ts_generation": {
+      "outputType": "interfaces"
+    }
+  }
+}

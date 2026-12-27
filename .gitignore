@@ -1,15 +1,31 @@
 # Dados e Planilhas (Não devem ir para o GitHub)
 *.csv
 *.xlsx
+*.db
+*.db-wal
+*.db-shm
 
-# Binários compilados do Go
+# Binários compilados
 *.exe
 *.exe;
 *.dll
 *.so
 *.dylib
-main
-validador
+/main
+/validador
+/map-extractor
+/simulador
+build/bin/
+dist-pacotes/
+build/windows/installer/tmp/
+build/windows/installer/wails_tools.nsh
+
+# Frontend
+node_modules/
+frontend/dist/*
+!frontend/dist/.gitkeep
+frontend/package.json.md5
+*.tsbuildinfo
 
 # Pastas de ambiente e IDES
 .vscode/

@@ -1,0 +1,57 @@
+# Testa e gera os executáveis em cada sistema, a cada envio ou à mão. Quando o
+# envio é de uma versão (tag), anexa os arquivos à release correspondente.
+name: Gerar pacotes
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write
+
+jobs:
+  pacote:
+    name: ${{ matrix.nome }}
+    runs-on: ${{ matrix.maquina }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: Windows, maquina: windows-latest, tags: "" }
+          - { nome: macOS, maquina: macos-latest, tags: "" }
+          - { nome: Linux portátil, maquina: ubuntu-22.04, tags: webkit2_41 }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Componentes de compilação do Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+      - name: NSIS para o instalador do Windows
+        if: runner.os == 'Windows'
+        run: |
+          choco install nsis -y --no-progress
+          echo 'C:\Program Files (x86)\NSIS' >> "$GITHUB_PATH"
+      - run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.5
+      - name: Testes
+        run: |
+          (cd frontend && npm ci && npm test && npm run build)
+          go vet -tags "${{ matrix.tags }}" ./...
+          go test -tags "${{ matrix.tags }}" ./...
+      - run: go run ./cmd/empacotar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-extractor-${{ runner.os }}
+          path: dist-pacotes/
+      - name: Anexar à release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist-pacotes/* --clobber
